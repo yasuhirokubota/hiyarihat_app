@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>共有前の確認</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#00696B}a:hover{color:#004F50}
+</style>
+</helmet>
+<div style="width: 412px; height: 915px; box-sizing: border-box; position: relative; display: flex; flex-direction: column; background: #F4F7F7; font-family: 'Noto Sans JP', sans-serif; color: #1A1C1C; overflow: hidden">
+
+  <div aria-hidden="true" style="display: flex; flex-direction: column; gap: 4px; padding: 16px 20px; background: #FFFFFF">
+    <span style="font-size: 19px; font-weight: 700">浪速 花子 様 <span style="font-size: 14px; font-weight: 500; color: #4A5455">201号室</span></span>
+    <span style="font-size: 12px; color: #4A5455">87歳・女性 ｜ 主治医：A医院</span>
+  </div>
+  <div aria-hidden="true" style="flex-grow: 1; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+    <div style="height: 56px; border-radius: 12px; background: #FFFFFF"></div>
+    <div style="height: 40px; width: 70%; border-radius: 10px; background: #FFFFFF"></div>
+    <div style="height: 280px; border-radius: 16px; background: #FFFFFF"></div>
+  </div>
+
+  <div style="position: absolute; left: 0; top: 0; width: 412px; height: 915px; background: rgba(0, 20, 20, 0.45)"></div>
+
+  <section role="dialog" aria-labelledby="sheet-title" style="position: absolute; left: 0; bottom: 0; width: 412px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; padding: 12px 20px 24px; border-radius: 28px 28px 0 0; background: #FFFFFF">
+    <div aria-hidden="true" style="align-self: center; width: 36px; height: 4px; border-radius: 2px; background: #BFC8C8"></div>
+    <h2 id="sheet-title" style="margin: 0; font-size: 20px; font-weight: 700">この内容で共有します</h2>
+
+    <dl style="margin: 0; display: grid; grid-template-columns: 76px 1fr; row-gap: 12px; column-gap: 12px; font-size: 15px; line-height: 1.5">
+      <dt style="color: #4A5455">入居者</dt>
+      <dd style="margin: 0; font-weight: 700">浪速 花子 様（201号室）</dd>
+      <dt style="color: #4A5455">日時</dt>
+      <dd style="margin: 0">11月2日（月）14:20</dd>
+      <dt style="color: #4A5455">けが</dt>
+      <dd style="margin: 0"><span style="padding: 2px 10px; border-radius: 10px; background: #CCEBEA; color: #00393A; font-size: 14px; font-weight: 700">なし</span></dd>
+      <dt style="color: #4A5455">項目</dt>
+      <dd style="margin: 0; display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 12px; font-weight: 700; color: #00585A">転倒・転落 ・ 2件</span>
+        <span>見守り外での無断立ち上がり・歩行開始</span>
+        <span>ベッドからの転落・ずり落ち、柵の隙間への挟まり</span>
+      </dd>
+      <dt style="color: #4A5455">メモ</dt>
+      <dd style="margin: 0">夕食後、居室で一人で立ち上がろうとしていた</dd>
+    </dl>
+
+    <div style="display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 14px; background: #F4F7F7">
+      <span style="font-size: 13px; font-weight: 700; color: #3F4949">通知が届く相手</span>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <span style="padding: 6px 12px; border-radius: 16px; background: #FFFFFF; border: 1px solid #DCE3E3; font-size: 14px">A医院（主治医）</span>
+        <span style="padding: 6px 12px; border-radius: 16px; background: #FFFFFF; border: 1px solid #DCE3E3; font-size: 14px">訪問看護</span>
+        <span style="padding: 6px 12px; border-radius: 16px; background: #FFFFFF; border: 1px solid #DCE3E3; font-size: 14px">ケアマネジャー</span>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+      <a href="Record.dc.html" style="height: 56px; border-radius: 28px; border: 1px solid #6F7979; box-sizing: border-box; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #00696B; font-size: 16px; font-weight: 700">戻って修正</a>
+      <a href="Done.dc.html" style="height: 56px; border-radius: 28px; background: #00696B; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #FFFFFF; font-size: 16px; font-weight: 700">共有する</a>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":412,"height":915}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

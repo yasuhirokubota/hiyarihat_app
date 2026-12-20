@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>履歴・傾向</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#00696B}a:hover{color:#004F50}
+</style>
+</helmet>
+<div style="width: 412px; height: 915px; box-sizing: border-box; display: flex; flex-direction: column; background: #F4F7F7; font-family: 'Noto Sans JP', sans-serif; color: #1A1C1C; overflow: hidden">
+
+  <header style="display: flex; align-items: center; gap: 4px; padding: 8px 8px 4px 4px; background: #FFFFFF">
+    <a href="Main.dc.html" aria-label="入居者一覧に戻る" style="width: 48px; height: 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center; color: #1A1C1C; flex-shrink: 0">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>
+    </a>
+    <div style="display: flex; flex-direction: column; flex-grow: 1; min-width: 0">
+      <h1 style="margin: 0; font-size: 19px; font-weight: 700">浪速 花子 様 <span style="font-size: 14px; font-weight: 500; color: #4A5455">201号室</span></h1>
+      <span style="font-size: 12px; color: #4A5455">87歳・女性 ｜ 主治医：A医院</span>
+    </div>
+  </header>
+
+  <nav aria-label="患者ページ" style="display: flex; background: #FFFFFF; border-bottom: 1px solid #DCE3E3; padding: 0 4px">
+    <a href="#" style="flex: 1 1 0; height: 48px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #3F4949; font-size: 14px; font-weight: 500">バイタル</a>
+    <a href="#" style="flex: 1 1 0; height: 48px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #3F4949; font-size: 14px; font-weight: 500">連絡帳</a>
+    <a href="Record.dc.html" style="flex: 1.3 1 0; height: 48px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #3F4949; font-size: 14px; font-weight: 500">ヒヤリハット</a>
+    <a href="#" aria-current="page" style="flex: 1.2 1 0; height: 48px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #00696B; font-size: 14px; font-weight: 700; border-bottom: 3px solid #00696B">履歴・傾向</a>
+  </nav>
+
+  <main style="flex-grow: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding: 16px">
+
+    <div role="status" style="display: flex; gap: 12px; padding: 14px 16px; border-radius: 16px; background: #FDE8D9; color: #5C2805">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#9C4A12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 15px; font-weight: 700">転倒・転落が3か月で4件</span>
+        <span style="font-size: 14px; line-height: 1.5">同じジャンルが続いています。主治医と対策を相談しましょう。</span>
+      </div>
+    </div>
+
+    <section style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #DCE3E3">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <h2 style="margin: 0; font-size: 15px; font-weight: 700">ジャンル別の件数</h2>
+        <span style="font-size: 12px; color: #4A5455">直近3か月</span>
+      </div>
+      <div style="display: grid; grid-template-columns: 88px 1fr 36px; align-items: center; row-gap: 10px; column-gap: 10px; font-size: 14px">
+        <span>転倒・転落</span>
+        <div style="height: 12px; border-radius: 6px; background: #EEF2F2"><div style="width: 100%; height: 12px; border-radius: 6px; background: #B5581C"></div></div>
+        <span style="text-align: right; font-weight: 700; color: #8A3D0C">4件</span>
+        <span>服薬・処置</span>
+        <div style="height: 12px; border-radius: 6px; background: #EEF2F2"><div style="width: 25%; height: 12px; border-radius: 6px; background: #00696B"></div></div>
+        <span style="text-align: right">1件</span>
+        <span>食事・誤飲</span>
+        <div style="height: 12px; border-radius: 6px; background: #EEF2F2"></div>
+        <span style="text-align: right; color: #4A5455">0件</span>
+        <span>入浴・排泄</span>
+        <div style="height: 12px; border-radius: 6px; background: #EEF2F2"><div style="width: 25%; height: 12px; border-radius: 6px; background: #00696B"></div></div>
+        <span style="text-align: right">1件</span>
+        <span>環境・送迎</span>
+        <div style="height: 12px; border-radius: 6px; background: #EEF2F2"></div>
+        <span style="text-align: right; color: #4A5455">0件</span>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; padding: 0 4px; font-size: 15px; font-weight: 700">記録の履歴</h2>
+      <div style="display: flex; flex-direction: column; border-radius: 16px; background: #FFFFFF; border: 1px solid #DCE3E3; overflow: hidden">
+
+        <a href="Detail.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 14px 12px 14px 16px; min-height: 72px; box-sizing: border-box; text-decoration: none; color: #1A1C1C">
+          <div style="display: flex; flex-direction: column; gap: 3px; flex-grow: 1; min-width: 0">
+            <span style="font-size: 12px; color: #4A5455">11/2 14:20 ・ 転倒・転落</span>
+            <span style="font-size: 15px; font-weight: 500">見守り外の立ち上がり ほか1件</span>
+            <span style="display: flex; gap: 6px">
+              <span style="padding: 2px 8px; border-radius: 8px; background: #CCEBEA; color: #00393A; font-size: 12px; font-weight: 700">既読</span>
+              <span style="padding: 2px 8px; border-radius: 8px; background: #E1E0F9; color: #2B2A66; font-size: 12px; font-weight: 700">医師コメントあり</span>
+            </span>
+          </div>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6F7979" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+        </a>
+
+        <a href="Detail.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 14px 12px 14px 16px; min-height: 72px; box-sizing: border-box; border-top: 1px solid #E6ECEC; text-decoration: none; color: #1A1C1C">
+          <div style="display: flex; flex-direction: column; gap: 3px; flex-grow: 1; min-width: 0">
+            <span style="font-size: 12px; color: #4A5455">10/21 ・ 転倒・転落</span>
+            <span style="font-size: 15px; font-weight: 500">ベッドからのずり落ち</span>
+            <span style="display: flex; gap: 6px"><span style="padding: 2px 8px; border-radius: 8px; background: #CCEBEA; color: #00393A; font-size: 12px; font-weight: 700">既読</span></span>
+          </div>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6F7979" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+        </a>
+
+        <a href="Detail.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 14px 12px 14px 16px; min-height: 72px; box-sizing: border-box; border-top: 1px solid #E6ECEC; text-decoration: none; color: #1A1C1C">
+          <div style="display: flex; flex-direction: column; gap: 3px; flex-grow: 1; min-width: 0">
+            <span style="font-size: 12px; color: #4A5455">10/8 ・ 服薬・処置</span>
+            <span style="font-size: 15px; font-weight: 500">貼付剤の剥がし忘れ</span>
+            <span style="display: flex; gap: 6px"><span style="padding: 2px 8px; border-radius: 8px; background: #CCEBEA; color: #00393A; font-size: 12px; font-weight: 700">既読</span></span>
+          </div>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6F7979" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+        </a>
+
+        <a href="Detail.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 14px 12px 14px 16px; min-height: 72px; box-sizing: border-box; border-top: 1px solid #E6ECEC; text-decoration: none; color: #1A1C1C">
+          <div style="display: flex; flex-direction: column; gap: 3px; flex-grow: 1; min-width: 0">
+            <span style="font-size: 12px; color: #4A5455">9/28 ・ 転倒・転落</span>
+            <span style="font-size: 15px; font-weight: 500">床でのつまずき・滑り</span>
+            <span style="display: flex; gap: 6px"><span style="padding: 2px 8px; border-radius: 8px; background: #CCEBEA; color: #00393A; font-size: 12px; font-weight: 700">既読</span></span>
+          </div>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6F7979" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+        </a>
+
+        <a href="Detail.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 14px 12px 14px 16px; min-height: 72px; box-sizing: border-box; border-top: 1px solid #E6ECEC; text-decoration: none; color: #1A1C1C">
+          <div style="display: flex; flex-direction: column; gap: 3px; flex-grow: 1; min-width: 0">
+            <span style="font-size: 12px; color: #4A5455">9/15 ・ 入浴・排泄</span>
+            <span style="font-size: 15px; font-weight: 500">トイレ内でのバランス崩し</span>
+            <span style="display: flex; gap: 6px"><span style="padding: 2px 8px; border-radius: 8px; background: #CCEBEA; color: #00393A; font-size: 12px; font-weight: 700">既読</span></span>
+          </div>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6F7979" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer style="padding: 12px 16px 20px; background: #FFFFFF; border-top: 1px solid #DCE3E3">
+    <a href="Record.dc.html" style="height: 56px; border-radius: 28px; background: #00696B; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; color: #FFFFFF; font-size: 16px; font-weight: 700">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+      新しく記録する
+    </a>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":412,"height":915}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

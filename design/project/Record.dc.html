@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ヒヤリハット記録</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#00696B}a:hover{color:#004F50}
+</style>
+</helmet>
+<div style="width: 412px; height: 915px; box-sizing: border-box; display: flex; flex-direction: column; background: #F4F7F7; font-family: 'Noto Sans JP', sans-serif; color: #1A1C1C; overflow: hidden">
+
+  <header style="display: flex; align-items: center; gap: 4px; padding: 8px 8px 4px 4px; background: #FFFFFF">
+    <a href="Main.dc.html" aria-label="入居者一覧に戻る" style="width: 48px; height: 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center; color: #1A1C1C; flex-shrink: 0">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>
+    </a>
+    <div style="display: flex; flex-direction: column; flex-grow: 1; min-width: 0">
+      <h1 style="margin: 0; font-size: 19px; font-weight: 700">浪速 花子 様 <span style="font-size: 14px; font-weight: 500; color: #4A5455">201号室</span></h1>
+      <span style="font-size: 12px; color: #4A5455">87歳・女性 ｜ 主治医：A医院</span>
+    </div>
+  </header>
+
+  <nav aria-label="患者ページ" style="display: flex; background: #FFFFFF; border-bottom: 1px solid #DCE3E3; padding: 0 4px">
+    <a href="#" style="flex: 1 1 0; height: 48px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #3F4949; font-size: 14px; font-weight: 500">バイタル</a>
+    <a href="#" style="flex: 1 1 0; height: 48px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #3F4949; font-size: 14px; font-weight: 500">連絡帳</a>
+    <a href="#" aria-current="page" style="flex: 1.3 1 0; height: 48px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #00696B; font-size: 14px; font-weight: 700; border-bottom: 3px solid #00696B">ヒヤリハット</a>
+    <a href="History.dc.html" style="flex: 1.2 1 0; height: 48px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #3F4949; font-size: 14px; font-weight: 500">履歴・傾向</a>
+  </nav>
+
+  <main style="flex-grow: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding: 14px 16px 16px">
+
+    <div style="display: flex; align-items: center; gap: 10px; padding: 10px 8px 10px 14px; border-radius: 12px; background: #FFFFFF; border: 1px solid #DCE3E3">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00696B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+      <div style="display: flex; flex-direction: column; flex-grow: 1">
+        <span style="font-size: 12px; color: #4A5455">発生日時（自動入力）</span>
+        <span style="font-size: 16px; font-weight: 700">11月2日（月）14:20</span>
+      </div>
+      <button style="height: 40px; padding: 0 12px; border: 0; border-radius: 20px; background: transparent; color: #00696B; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">変更</button>
+    </div>
+
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 15px; font-weight: 700">① ジャンルを選ぶ</h2>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap">
+        <sc-for list="{{genres}}" as="g" hint-placeholder-count="5">
+          <button onClick="{{g.pick}}" aria-pressed="{{g.active}}" style="{{g.style}}">
+            {{g.name}}
+            <sc-if value="{{g.hasCount}}" hint-placeholder-val="{{false}}">
+              <span style="{{g.badgeStyle}}">{{g.count}}</span>
+            </sc-if>
+          </button>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 15px; font-weight: 700">② 当てはまる場面にチェック <span style="font-size: 13px; font-weight: 400; color: #4A5455">（複数可）</span></h2>
+      <div style="display: flex; flex-direction: column; border-radius: 16px; background: #FFFFFF; border: 1px solid #DCE3E3; overflow: hidden">
+        <sc-for list="{{items}}" as="it" hint-placeholder-count="5">
+          <div style="{{it.rowStyle}}">
+            <label style="display: flex; align-items: flex-start; gap: 14px; padding: 14px 16px; min-height: 56px; box-sizing: border-box; cursor: pointer">
+              <input type="checkbox" checked="{{it.checked}}" onChange="{{it.toggle}}" style="width: 24px; height: 24px; margin: 0; flex-shrink: 0; accent-color: #00696B">
+              <span style="font-size: 15px; line-height: 1.5">{{it.label}}</span>
+            </label>
+            <sc-if value="{{it.showHint}}" hint-placeholder-val="{{false}}">
+              <div style="display: flex; flex-direction: column; gap: 4px; margin: 0 16px 14px 54px; padding: 10px 12px; border-radius: 10px; background: #EEF6F6; font-size: 13px; line-height: 1.6; color: #2D3636">
+                <span><span style="font-weight: 700; color: #00585A">主な要因</span>　{{it.factor}}</span>
+                <span><span style="font-weight: 700; color: #00585A">予防策</span>　{{it.prevent}}</span>
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 8px">
+      <label for="memo" style="font-size: 15px; font-weight: 700">メモ <span style="font-size: 13px; font-weight: 400; color: #4A5455">（任意）</span></label>
+      <textarea id="memo" rows="2" placeholder="状況を一言（入力しなくても記録できます）" value="{{memo}}" onChange="{{onMemo}}" style="box-sizing: border-box; width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid #6F7979; background: #FFFFFF; font: inherit; font-size: 15px; line-height: 1.5; resize: none; color: #1A1C1C"></textarea>
+    </section>
+  </main>
+
+  <footer style="display: flex; flex-direction: column; gap: 12px; padding: 14px 16px 20px; background: #FFFFFF; border-top: 1px solid #DCE3E3; box-shadow: 0 -4px 16px rgba(0,0,0,0.06)">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <span style="font-size: 15px; font-weight: 700; width: 64px">③ けが</span>
+      <div role="group" aria-label="けがの有無" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); flex-grow: 1; border: 1px solid #6F7979; border-radius: 24px; overflow: hidden">
+        <button onClick="{{setNone}}" aria-pressed="{{injNone}}" style="{{injNoneStyle}}">なし</button>
+        <button onClick="{{setYes}}" aria-pressed="{{injYes}}" style="{{injYesStyle}}">あり</button>
+      </div>
+    </div>
+    <sc-if value="{{injYes}}" hint-placeholder-val="{{false}}">
+      <p style="margin: 0; padding: 8px 12px; border-radius: 10px; background: #FCE4E2; color: #8C1D18; font-size: 13px; line-height: 1.5">けががある場合は、共有に加えて施設の手順どおり主治医へ電話連絡してください。</p>
+    </sc-if>
+    <sc-if value="{{canShare}}" hint-placeholder-val="{{true}}">
+      <a href="Confirm.dc.html" style="height: 56px; border-radius: 28px; background: #00696B; color: #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; font-size: 17px; font-weight: 700">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"></path><path d="M22 2 11 13"></path></svg>
+        {{shareLabel}}
+      </a>
+    </sc-if>
+    <sc-if value="{{cannotShare}}" hint-placeholder-val="{{false}}">
+      <button disabled style="height: 56px; border: 0; border-radius: 28px; background: #E1E5E5; color: #5E6868; font: inherit; font-size: 15px; font-weight: 700">{{disabledLabel}}</button>
+    </sc-if>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":412,"height":915}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { genre: 0, checked: { f2: true, f3: true }, injury: 'none', memo: '夕食後、居室で一人で立ち上がろうとしていた' };
+  }
+  renderVals() {
+    const G = [
+      { name: '転倒・転落', items: [
+        { id: 'f1', label: '床の配線・マットでのつまずき、スリッパで滑る' },
+        { id: 'f2', label: '見守り外での無断立ち上がり・歩行開始', factor: '認知症状、尿意・不穏、介助呼出ミス', prevent: 'センサーマットの活用、排泄サイクルの把握' },
+        { id: 'f3', label: 'ベッドからの転落・ずり落ち、柵の隙間への挟まり', factor: 'ベッド柵の固定不良・隙間、高すぎる床面', prevent: '柵の差し込み・ロック確認、ベッド高を下げる' },
+        { id: 'f4', label: '車椅子のブレーキかけ忘れによる転倒・後退' },
+        { id: 'f5', label: 'フットサポートに足を乗せたまま立ち上がり' }
+      ]},
+      { name: '服薬・処置', items: [
+        { id: 'm1', label: '他の方の薬の誤配薬' },
+        { id: 'm2', label: '飲み忘れ・二重投与' },
+        { id: 'm3', label: '貼付剤の剥がし忘れ' }
+      ]},
+      { name: '食事・誤飲', items: [
+        { id: 'e1', label: '食形態の間違い' },
+        { id: 'e2', label: '詰め込みによるむせ・窒息' },
+        { id: 'e3', label: '洗剤・薬などの誤飲' }
+      ]},
+      { name: '入浴・排泄', items: [
+        { id: 'b1', label: '湯温ミスによる火傷' },
+        { id: 'b2', label: '浴室での滑り・挟み込み' },
+        { id: 'b3', label: 'トイレ内での転倒' }
+      ]},
+      { name: '環境・送迎', items: [
+        { id: 'v1', label: '施錠忘れによる無断外出' },
+        { id: 'v2', label: '電動ベッドでの挟み込み' },
+        { id: 'v3', label: '送迎時の転倒・シートベルト' }
+      ]}
+    ];
+    const ck = this.state.checked;
+    const total = Object.keys(ck).filter((k) => ck[k]).length;
+    const genres = G.map((g, i) => {
+      const count = g.items.filter((it) => ck[it.id]).length;
+      const active = i === this.state.genre;
+      return {
+        name: g.name, count, hasCount: count > 0, active,
+        pick: () => this.setState({ genre: i }),
+        style: active
+          ? 'height: 40px; padding: 0 14px; border-radius: 10px; border: 0; background: #CCEBEA; color: #00393A; font: inherit; font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 6px; cursor: pointer'
+          : 'height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #6F7979; background: #FFFFFF; color: #3F4949; font: inherit; font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 6px; cursor: pointer',
+        badgeStyle: 'min-width: 20px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 10px; background: #00696B; color: #FFFFFF; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center'
+      };
+    });
+    const cur = G[this.state.genre].items;
+    const items = cur.map((it, idx) => {
+      const checked = !!ck[it.id];
+      return {
+        label: it.label, checked,
+        showHint: checked,
+        factor: it.factor || '[チェックリスト記載の要因]',
+        prevent: it.prevent || '[チェックリスト記載の確認ポイント・予防策]',
+        rowStyle: (idx > 0 ? 'border-top: 1px solid #E6ECEC; ' : '') + (checked ? 'background: #F7FBFB' : 'background: #FFFFFF'),
+        toggle: () => this.setState({ checked: { ...ck, [it.id]: !checked } })
+      };
+    });
+    const inj = this.state.injury;
+    const segOn = 'height: 44px; border: 0; background: #00696B; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer';
+    const segOnRed = 'height: 44px; border: 0; background: #B3261E; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer';
+    const segOff = 'height: 44px; border: 0; background: #FFFFFF; color: #3F4949; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer';
+    const canShare = total > 0 && !!inj;
+    return {
+      genres, items,
+      memo: this.state.memo,
+      onMemo: (e) => this.setState({ memo: e.target.value }),
+      injNone: inj === 'none', injYes: inj === 'yes',
+      setNone: () => this.setState({ injury: 'none' }),
+      setYes: () => this.setState({ injury: 'yes' }),
+      injNoneStyle: inj === 'none' ? segOn : segOff,
+      injYesStyle: (inj === 'yes' ? segOnRed : segOff) + '; border-left: 1px solid #6F7979',
+      canShare, cannotShare: !canShare,
+      shareLabel: '主治医に共有（' + total + '件）',
+      disabledLabel: total === 0 ? '項目にチェックしてください' : 'けがの有無を選んでください'
+    };
+  }
+}
+</script>
+</body>
+</html>
